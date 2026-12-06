@@ -11,11 +11,6 @@ on:
         required: false
         type: string
         default: bundle exec rake release
-    secrets:
-      rubygems-api-key:
-        # Optional: when absent the shared rubygems-release.yml publishes
-        # through Trusted Publishing (OIDC) instead (metanorma/ci#416).
-        required: false
 
   # The publish leg: when the release PR (head branch release/v*) merges,
   # metanorma/ci tags the merge commit and publishes (metanorma/ci#515).
@@ -36,5 +31,5 @@ jobs:
     with:
       next_version: ${{ inputs.next_version }}
       release_command: ${{ inputs.release_command }}
-    secrets:
-      rubygems-api-key: ${{ secrets.rubygems-api-key }}
+    # Trusted Publishing (OIDC) is the only publish path: no API-key secret
+    # is declared or passed (metanorma/ci#416).
